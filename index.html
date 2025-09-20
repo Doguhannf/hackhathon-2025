@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kayseri Hackathon 2025!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #4a90e2;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .logo:hover {
+            color: #357abd;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease, transform 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #4a90e2;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #4a90e2;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 50%, #2c5d8a 100%);
+            color: white;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 80vh;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="%23ffffff08"/><circle cx="20" cy="20" r="1" fill="%23ffffff12"/><circle cx="80" cy="30" r="1.5" fill="%2300bcd405"/><rect x="10" y="10" width="2" height="2" fill="%23ffffff06"/><rect x="70" y="60" width="1.5" height="1.5" fill="%2387ceeb10"/></svg>');
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 600px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            animation: slideInDown 1s ease-out;
+        }
+
+        .hero-text p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: slideInUp 1s ease-out 0.3s both;
+        }
+
+        .cta-btn {
+            background: linear-gradient(45deg, #00bcd4, #0097a7);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,188,212,0.3);
+            animation: slideInUp 1s ease-out 0.6s both;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,188,212,0.4);
+            background: linear-gradient(45deg, #0097a7, #00838f);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .placeholder {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 4rem 2rem;
+            text-align: center;
+            font-size: 1.2rem;
+            backdrop-filter: blur(10px);
+            animation: pulse 2s infinite;
+            min-width: 300px;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* About Us Section */
+        .about-us {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            position: relative;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .circular-image {
+            flex: 0 0 250px;
+            position: relative;
+        }
+
+        .circular-image img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #4a90e2;
+            box-shadow: 0 10px 30px rgba(74, 144, 226, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .circular-image img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(74, 144, 226, 0.4);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .about-text h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: #4a90e2;
+            border-radius: 2px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        /* Features Section */
+        .features {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            text-align: center;
+        }
+
+        .features h2 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .features h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #4a90e2;
+            border-radius: 2px;
+        }
+
+        .features > p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .grid-item {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .grid-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(45deg, #4a90e2, #00bcd4);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .grid-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .grid-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(74, 144, 226, 0.2);
+        }
+
+        .grid-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .grid-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .grid-item p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        /* Problem Section */
+        .problem-section {
+            padding: 4rem 0;
+            background: linear-gradient(45deg, #f8f9fa 0%, #e9ecef 100%);
+            position: relative;
+        }
+
+        .problem-content {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .problem-text h2 {
+            color: #e74c3c;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .problem-text h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: #e74c3c;
+            border-radius: 2px;
+        }
+
+        .problem-visual {
+            text-align: center;
+            font-size: 8rem;
+            color: #e74c3c;
+            opacity: 0.7;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Solution Section */
+        .solution-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Technology Section */
+        .tech-section {
+            padding: 4rem 0;
+            background: #2c3e50;
+            color: white;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .tech-item {
+            background: linear-gradient(45deg, #34495e 0%, #2c3e50 100%);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .tech-item:hover::before {
+            left: 100%;
+        }
+
+        /* Process Section */
+        .process-section {
+            padding: 4rem 0;
+            background: linear-gradient(45deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #8e44ad 0%, #9b59b6 100%);
+            color: white;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 5px solid #f39c12;
+            transition: transform 0.3s ease;
+        }
+
+        .benefit-item:hover {
+            transform: translateX(10px);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, #3498db, #2ecc71);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.2);
+        }
+
+        /* Responsive Navigation */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                margin-top: 1rem;
+                gap: 1rem;
+            }
+            
+            .hero-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 10rem 1rem 4rem;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-text p {
+                font-size: 1.2rem;
+            }
+            
+            .placeholder {
+                min-width: 250px;
+                min-height: 150px;
+                margin-top: 2rem;
+            }
+
+            .about-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .circular-image {
+                flex: none;
+            }
+
+            .circular-image img {
+                width: 200px;
+                height: 200px;
+            }
+
+            .grid-container {
+                grid-template-columns: 1fr;
+                padding: 0 1rem;
+            }
+
+            .grid-item img {
+                height: 180px;
+            }
+
+            .content-block {
+                flex-direction: column;
+                text-align: center;
+                padding: 3rem 1rem;
+                gap: 2rem;
+            }
+
+            .content-block.reverse {
+                flex-direction: column;
+            }
+
+            .content-text {
+                padding: 0;
+            }
+
+            .content-text h2 {
+                font-size: 1.8rem;
+            }
+            
+            .problem-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .problem-visual {
+                font-size: 4rem;
+            }
+            
+            .solution-grid,
+            .tech-grid,
+            .process-steps,
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation for sections */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Waste icons styling */
+        .waste-categories {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .waste-item {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            min-width: 120px;
+        }
+
+        .waste-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="#" class="logo">🤖 EcoSort AI</a>
+        <ul class="nav-links">
+            <li><a href="#hero">Ana Sayfa</a></li>
+            <li><a href="#about">Hakkında</a></li>
+            <li><a href="#features">Özellikler</a></li>
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#solution">Çözüm</a></li>
+            <li><a href="#tech">Teknoloji</a></li>
+            <li><a href="#benefits">Avantajlar</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section" id="hero">
+        <div class="hero-text">
+            <h1>Kayseri 2050</h1>
+            <p>🤖 Yapay Zeka Destekli Akıllı Atık Ayrıştırma Sistemi ile Geleceğin Akıllı Şehir Vizyonunu Bugünden İnşa Ediyoruz</p>
+            <button class="cta-btn" onclick="scrollToSection('solution')">Sistemi Keşfet 🚀</button>
+        </div>
+        <div class="hero-image">
+            <img src="images/kayseri2050.png" alt="Kayseri 2050 Akıllı Şehir" style="max-width: 100%; height: auto; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); animation: fadeIn 1s ease-out;">
+        </div>
+    </header>
+
+    <!-- About Us Section -->
+    <section class="about-us" id="about">
+        <div class="about-container">
+            <!-- Circular Image -->
+            <div class="circular-image">
+                <img src="images/ecosort.png" alt="EcoSort AI Logo">
+            </div>
+            <!-- Text Content -->
+            <div class="about-text">
+                <h2>Hakkımızda</h2>
+                <p>
+                    Biz, çevre dostu çözümler geliştiren bir ekip olarak geleceğin
+                    şehirlerini daha temiz, sürdürülebilir ve yaşanabilir hale getirmeyi
+                    hedefliyoruz. Teknolojiyi doğayla uyumlu kullanarak atık sorununa
+                    yenilikçi çözümler üretiyoruz.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2>Özellikler</h2>
+            <p>Projelerimizin temel avantajları ve katkıları aşağıda gösterilmektedir.</p>
+            <div class="grid-container">
+                <div class="grid-item">
+                    <img src="https://via.placeholder.com/300" alt="Feature 1">
+                    <p>Geri dönüşüm kolaylığı</p>
+                </div>
+                <div class="grid-item">
+                    <img src="https://via.placeholder.com/300" alt="Feature 2">
+                    <p>Yapay zeka destekli ayırma</p>
+                </div>
+                <div class="grid-item">
+                    <img src="https://via.placeholder.com/300" alt="Feature 3">
+                    <p>Çevre dostu yaklaşım</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alternating Content Block 1 -->
+    <section class="content-block" style="background: linear-gradient(135deg, #f5f7fa 0%, #e8eef3 30%, #dde6ed 70%, #d4e2ea 100%); position: relative; overflow: hidden;">
+        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><circle cx=\"20\" cy=\"20\" r=\"1\" fill=\"%23ffffff15\" opacity=\"0.3\"/><circle cx=\"80\" cy=\"30\" r=\"1.5\" fill=\"%23e3f2fd20\" opacity=\"0.4\"/><circle cx=\"60\" cy=\"70\" r=\"0.8\" fill=\"%23bbdefb18\" opacity=\"0.2\"/></svg>'); opacity: 0.6;"></div>
+        <div class="content-image" style="position: relative; z-index: 2;">
+            <img src="images/atikayristirma.png" alt="Akıllı Atık Yönetimi" style="width: 280px; height: auto; border-radius: 25px; box-shadow: 0 8px 25px rgba(0,0,0,0.12), 0 4px 10px rgba(0,0,0,0.08);">
+        </div>
+        <div class="content-text" style="position: relative; z-index: 2;">
+            <h2>Akıllı Atık Yönetimi</h2>
+            <p>
+                Geliştirdiğimiz sistem atıkları doğru şekilde sınıflandırarak geri dönüşüm oranlarını artırmayı hedefliyor.
+            </p>
+            <p>
+                Bu sayede çevreye olan zararı minimuma indiriyoruz ve sürdürülebilir bir gelecek için önemli bir adım atıyoruz.
+            </p>
+            <p>
+                Modern teknoloji ile donatılmış sistemimiz, atık yönetiminde yeni bir dönemin başlangıcıdır.
+            </p>
+        </div>
+    </section>
+    
+    <!-- Alternating Content Block 2 -->
+    <section class="content-block reverse">
+        <div class="content-image">
+            <img src="https://via.placeholder.com/400" alt="Content 2">
+        </div>
+        <div class="content-text">
+            <h2>Yapay Zeka Desteği</h2>
+            <p>
+                TensorFlow ve OpenCV gibi teknolojilerle güçlendirilmiş sistemimiz,
+                atıkları saniyeler içinde algılayarak doğru kutulara yönlendiriyor.
+            </p>
+        </div>
+    </section>
+
+    <section class="problem-section fade-in" id="problem">
+        <div class="container">
+            <div class="problem-content">
+                <div class="problem-text">
+                    <h2>🌍 Küresel Çevre Krizi</h2>
+                    <p>Günümüzde dünyanın en büyük çevre sorunlarından biri kontrolsüz artan atık miktarıdır. Özellikle plastik, tekstil ve elektronik atıklar doğada yüzlerce yıl çözülmeden kalmakta, toprağı, suyu ve havayı kirletmektedir.</p>
+                    <br>
+                    <p>Bu durum yalnızca ekosistemi değil, insan sağlığını da tehdit etmektedir. Kentleşme, bilinçsiz tüketim alışkanlıkları ve yetersiz geri dönüşüm sistemleri nedeniyle her yıl milyonlarca ton çöp doğaya karışmaktadır.</p>
+                </div>
+                <div class="problem-visual">
+                    🌱💔
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="solution-section fade-in" id="solution">
+        <div class="container">
+            <div class="header-content">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">💡 Akıllı Çözüm: EcoSort AI</h2>
+                <p style="font-size: 1.2rem; opacity: 0.9;">Kamera destekli otomatik atık ayrıştırma sistemi ile geleceğe yatırım yapın</p>
+                
+                <div class="waste-categories">
+                    <div class="waste-item">
+                        <span class="waste-icon">🥫</span>
+                        <strong>Metal</strong>
+                    </div>
+                    <div class="waste-item">
+                        <span class="waste-icon">🍶</span>
+                        <strong>Plastik</strong>
+                    </div>
+                    <div class="waste-item">
+                        <span class="waste-icon">📰</span>
+                        <strong>Kağıt</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="solution-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">📷</span>
+                    <h3>Görüntü Tanıma</h3>
+                    <p>Gelişmiş kamera sistemi ile atıkları otomatik olarak algılar ve sınıflandırır.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🎯</span>
+                    <h3>Hassas Ayrıştırma</h3>
+                    <p>%99.5 doğruluk oranı ile atıkları doğru kategorilere ayırır.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">⚡</span>
+                    <h3>Hızlı İşlem</h3>
+                    <p>Saniyeler içinde atık türünü belirler ve uygun bölmeye yönlendirir.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tech-section fade-in" id="tech">
+        <div class="container">
+            <div class="header-content">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem; color: white;">🔬 Kullanılan Teknolojiler</h2>
+                <p style="font-size: 1.1rem; opacity: 0.8;">En son teknoloji ile donatılmış sistemimiz</p>
+            </div>
+
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <h3>🧠 TensorFlow</h3>
+                    <p>Derin öğrenme ve makine öğrenmesi için kullanılan güçlü framework</p>
+                </div>
+                <div class="tech-item">
+                    <h3>👁️ OpenCV</h3>
+                    <p>Görüntü işleme ve bilgisayarlı görü operasyonları için</p>
+                </div>
+                <div class="tech-item">
+                    <h3>🤖 Yapay Zeka</h3>
+                    <p>Atık türlerini otomatik tanımlama ve sınıflandırma</p>
+                </div>
+                <div class="tech-item">
+                    <h3>📊 Veri Analizi</h3>
+                    <p>Şekil, renk ve doku analizine dayalı karar verme</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process-section fade-in">
+        <div class="container">
+            <div class="header-content">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem; color: white;">⚙️ Sistem Nasıl Çalışır?</h2>
+            </div>
+
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Atık Algılama</h3>
+                    <p>Kamera sistemi atığı algılar ve görüntüyü yakalar</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>AI Analizi</h3>
+                    <p>Yapay zeka atığın şekil, renk ve dokusunu analiz eder</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Sınıflandırma</h3>
+                    <p>Sistem atığın türünü belirler (metal, plastik, kağıt)</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Otomatik Ayrıştırma</h3>
+                    <p>Atık, ait olduğu bölmeye otomatik olarak yönlendirilir</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits-section fade-in" id="benefits">
+        <div class="container">
+            <div class="header-content">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem; color: white;">🌟 Sistem Avantajları</h2>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <h3>🚀 Verimlilik Artışı</h3>
+                    <p>Geri dönüşüm süreçleri hızlanır ve daha verimli hale gelir</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>🎯 Hata Eliminasyonu</h3>
+                    <p>İnsan hatası ortadan kaldırılarak %100 doğru ayrıştırma sağlanır</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>🏭 Fabrika Verimliliği</h3>
+                    <p>Dönüşüm fabrikalarında işlem hızı ve kalitesi artar</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>🌍 Çevre Koruma</h3>
+                    <p>Doğru ayrıştırma ile çevreye olan zararlar minimize edilir</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>💰 Maliyet Tasarrufu</h3>
+                    <p>Otomatik sistem ile işgücü maliyetleri düşer</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>📈 Sürdürülebilirlik</h3>
+                    <p>Uzun vadeli çevresel sürdürülebilirlik hedeflerine katkı</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3>🤖 EcoSort AI</h3>
+                    <p>Geleceğin atık yönetim sistemi</p>
+                </div>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">📧</a>
+                    <a href="#" class="social-icon">🌐</a>
+                    <a href="#" class="social-icon">📱</a>
+                </div>
+            </div>
+            <hr style="margin: 1rem 0; opacity: 0.3;">
+            <p>&copy; 2024 EcoSort AI. Tüm hakları saklıdır. | Sürdürülebilir gelecek için tasarlandı.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll function for CTA button
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 2px 30px rgba(0,0,0,0.15)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add some interactive elements
+        document.querySelectorAll('.feature-card, .tech-item, .benefit-item').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Smooth scrolling for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
